@@ -1,0 +1,56 @@
+---
+import Base from "../../../layouts/Base.astro";
+import AppCard from "../../../components/AppCard.astro";
+import { t, langPaths, langOf } from "../../../lib/i18n";
+import { apps, categories, statuses } from "../../../lib/catalog";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const labels = { one: t(lang, "apps.count1"), many: t(lang, "apps.countN") };
+---
+<Base lang={lang} title={t(lang, "apps.title")}>
+  <div class="wrap">
+    <header class="page-head"><p class="eyebrow">STB Apps</p><h1>{t(lang, "apps.title")}</h1><p class="lead">{t(lang, "apps.lead")}</p></header>
+    <form class="card filters" id="filters" role="search" onsubmit="return false">
+      <div class="search">
+        <label class="sr-only" for="q">{t(lang, "apps.search")}</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder={t(lang, "apps.searchPh")} />
+      </div>
+      <fieldset class="chip-row"><legend>{t(lang, "apps.category")}</legend>
+        <label class="chip"><input type="radio" name="cat" value="" checked /><span>{t(lang, "apps.all")}</span></label>
+        {categories.map((c) => <label class="chip"><input type="radio" name="cat" value={c} /><span>{t(lang, `cat.${c}`)}</span></label>)}
+      </fieldset>
+      <fieldset class="chip-row"><legend>{t(lang, "apps.status")}</legend>
+        <label class="chip"><input type="radio" name="st" value="" checked /><span>{t(lang, "apps.all")}</span></label>
+        {statuses.map((s) => <label class="chip"><input type="radio" name="st" value={s} /><span>{t(lang, `status.${s}`)}</span></label>)}
+      </fieldset>
+    </form>
+    <div class="result-bar"><p id="count" aria-live="polite">{apps.length === 1 ? labels.one : labels.many.replace("{n}", String(apps.length))}</p><button class="link-btn" type="button" id="clear" hidden>{t(lang, "apps.clear")}</button></div>
+    <ul class="app-grid" id="grid">{apps.map((a) => <AppCard app={a} lang={lang} heading="h2" />)}</ul>
+    <p class="empty card" id="empty" hidden>{t(lang, "apps.none")}</p>
+    <div style="height:3rem"></div>
+  </div>
+  <script is:inline define:vars={{ labels }}>
+    (function () {
+      var f = document.getElementById("filters"), q = document.getElementById("q"), cards = [].slice.call(document.querySelectorAll("#grid > li"));
+      var count = document.getElementById("count"), empty = document.getElementById("empty"), clear = document.getElementById("clear");
+      var params = new URLSearchParams(location.search);
+      if (params.get("q")) q.value = params.get("q");
+      ["cat", "st"].forEach(function (n) { var v = params.get(n); if (v) { var el = f.querySelector('input[name="' + n + '"][value="' + CSS.escape(v) + '"]'); if (el) el.checked = true; } });
+      function apply() {
+        var term = q.value.trim().toLowerCase(), cat = f.cat.value, st = f.st.value, n = 0;
+        cards.forEach(function (c) {
+          var show = (!term || c.dataset.search.indexOf(term) > -1) && (!cat || c.dataset.category === cat) && (!st || c.dataset.status === st);
+          c.hidden = !show; if (show) n++;
+        });
+        count.textContent = n === 1 ? labels.one : labels.many.replace("{n}", n);
+        empty.hidden = n > 0; clear.hidden = !(term || cat || st);
+        var p = new URLSearchParams(); if (term) p.set("q", term); if (cat) p.set("cat", cat); if (st) p.set("st", st);
+        history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+      }
+      f.addEventListener("input", apply);
+      clear.addEventListener("click", function () { f.reset(); apply(); q.focus(); });
+      apply();
+    })();
+  </script>
+</Base>
