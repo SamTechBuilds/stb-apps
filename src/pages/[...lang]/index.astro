@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import AppCard from "../../components/AppCard.astro";
+import AppIcon from "../../components/AppIcon.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import { t, href, langPaths, langOf } from "../../lib/i18n";
+import { apps, TELEGRAM } from "../../lib/catalog";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+const tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+const [first, ...rest] = t(lang, "site.tagline").split(". ");
+---
+<Base lang={lang}>
+  <section class="hero"><div class="wrap hero-grid"><div>
+    <p class="eyebrow">{t(lang, "home.eyebrow")}</p>
+    <h1>{rest.length ? <>{first}. <em>{rest.join(". ")}</em></> : <em>{first}</em>}</h1>
+    <p class="lead">{t(lang, "home.lead")}</p>
+    <ul class="promises">
+      {["promise.free", "promise.noads", "promise.offline", "promise.langs"].map((k) => <li><Fragment set:html={tick} />{t(lang, k)}</li>)}
+    </ul>
+    <div class="actions">
+      <a class="btn btn-primary" href={href(lang, "/apps/")}>{t(lang, "home.browse")} <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href={href(lang, "/download-help/")}>{t(lang, "home.how")}</a>
+    </div>
+  </div>
+    <!-- Catalogue preview: real entries from catalog/apps, not screenshots -->
+    <ul class="hero-stack card" aria-hidden="true">
+      {apps.map((a) => <li><AppIcon app={a} size={48} /><div><b>{a.name}</b><span>{a.tagline[lang]}</span></div><StatusBadge status={a.status} lang={lang} /></li>)}
+      <li class="hs-more"><span>{t(lang, "promise.free")} · {t(lang, "promise.noads")} · {t(lang, "promise.offline")}</span></li>
+    </ul>
+  </div></section>
+
+  <section class="section" aria-labelledby="apps-h"><div class="wrap">
+    <div class="sec-head"><h2 id="apps-h">{t(lang, "home.appsTitle")}</h2><p>{t(lang, "home.appsSub")}</p></div>
+    <ul class="app-grid">{apps.map((a) => <AppCard app={a} lang={lang} />)}</ul>
+  </div></section>
+
+  <section class="section" aria-labelledby="trust-h"><div class="wrap">
+    <div class="sec-head"><h2 id="trust-h">{t(lang, "home.trustTitle")}</h2></div>
+    <ul class="trust">
+      <li class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>{t(lang, "home.trust1t")}</h3><p>{t(lang, "home.trust1")}</p></li>
+      <li class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span><h3>{t(lang, "home.trust2t")}</h3><p>{t(lang, "home.trust2")}</p></li>
+      <li class="card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></span><h3>{t(lang, "home.trust3t")}</h3><p>{t(lang, "home.trust3")}</p></li>
+    </ul>
+    <p class="pending" style="margin-top:1rem">{t(lang, "dl.playNote")}</p>
+    <div class="card tg tg-wide"><div><strong>{t(lang, "tg.title")}</strong><p>{t(lang, "tg.body")}</p></div><a class="btn btn-ghost" href={TELEGRAM} target="_blank" rel="noopener noreferrer">{t(lang, "tg.cta")}</a></div>
+  </div></section>
+</Base>
