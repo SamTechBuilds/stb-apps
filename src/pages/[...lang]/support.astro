@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { t, langPaths, langOf } from "../../lib/i18n";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+// Same public contact details as www.samtechbuilds.com (config.js).
+const contacts = [
+  ["support.email", "mailto:samtechbuilds@gmail.com", "samtechbuilds@gmail.com"],
+  ["support.whatsapp", "https://wa.me/917358680064", "+91 73586 80064"],
+  ["support.telegram", "https://t.me/SamTechBuilds", "@SamTechBuilds"],
+];
+---
+<Base lang={lang} title={t(lang, "support.title")} description={t(lang, "support.lead")}>
+  <div class="wrap prose">
+    <header class="page-head"><p class="eyebrow">STB Apps</p><h1>{t(lang, "support.title")}</h1><p class="lead">{t(lang, "support.lead")}</p></header>
+    <ul class="contact-list">
+      {contacts.map(([k, url, label]) => <li><a class="card" href={url} target={url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"><strong>{t(lang, k)}</strong><span>{label}</span></a></li>)}
+    </ul>
+    <p>{t(lang, "support.tip")}</p>
+  </div>
+</Base>
