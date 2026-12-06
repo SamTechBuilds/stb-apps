@@ -123,5 +123,11 @@
 "app.unavailableBody": "Downloads for this app are temporarily unavailable. Please check back soon.",
 "tg.title": "Update notifications",
 "tg.body": "Get new releases and updates on the Sam Tech Builds Telegram channel.",
-"tg.cta": "Follow on Telegram"
+"tg.cta": "Follow on Telegram",
+"status.Completed": "Completed — Release verification pending",
+"app.pending": "Release verification pending",
+"app.pendingBody": "This app is complete. A download will appear here once its signed release has been verified.",
+"app.packagePending": "Confirmed with the first release",
+"cat.bills": "Bills & payments",
+"cat.documents": "Documents"
 }
