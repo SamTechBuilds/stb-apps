@@ -96,7 +96,9 @@ ul{margin:0;padding:0;list-style:none}
   .hero-stack li{display:flex;align-items:center;gap:.85rem;padding:.85rem;border-radius:16px;background:rgba(8,11,20,.55);border:1px solid var(--line)}
   .hero-stack li>div{flex:1;min-width:0;display:grid}
   .hero-stack b{font-family:var(--font-head);font-size:1.05rem}
-  .hero-stack span{color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-stack li>div>span{color:var(--muted);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-stack .badge{flex:0 1 auto;max-width:48%}
+  .hero-stack .hs-more span{color:var(--muted);font-size:.85rem}
   .hero-stack .hs-more{justify-content:center;background:none;border-style:dashed}
 }
 
@@ -162,7 +164,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .result-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:var(--muted);font-size:.95rem;min-height:var(--tap)}
 .link-btn{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;cursor:pointer;min-height:var(--tap);padding:0 .25rem}
 .empty{padding:2rem;text-align:center;color:var(--muted)}
-@media (min-width:760px){.filters{grid-template-columns:minmax(0,1.3fr) auto auto;align-items:end}.chip-row legend{width:auto;float:none}}
+@media (min-width:760px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.filters .search{grid-column:1/-1}.chip-row legend{width:auto;float:none}}
 
 /* App detail */
 .crumb{display:inline-flex;align-items:center;gap:.35rem;min-height:var(--tap);color:var(--muted);text-decoration:none;font-weight:500}
@@ -232,3 +234,10 @@ pre{margin:.5rem 0 1rem;padding:.85rem 1rem;border-radius:12px;background:var(--
 .tg .btn{margin-top:.4rem}
 .tg-wide{margin-top:1.25rem;padding:1.25rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
 .tg-wide .btn{margin:0}
+
+.b-done{color:#7fb7ff;background:rgba(127,183,255,.08);border-color:rgba(127,183,255,.35)}
+/* Long status labels (e.g. "Completed — Release verification pending") wrap instead of squeezing the name */
+.badge{white-space:normal;text-align:left;max-width:100%}
+.ac-top{flex-wrap:wrap}
+.ac-top .b-done{order:3;flex:0 0 100%;max-width:max-content}
+.chip span{border-radius:20px;line-height:1.3;padding-block:.45rem;text-align:left} /* long labels wrap cleanly */
