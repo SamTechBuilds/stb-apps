@@ -76,7 +76,7 @@
 "dl.title": "Download help",
 "dl.lead": "How to install an APK from STB Apps safely, and how to check it is genuine.",
 "dl.s1t": "Download from this site only",
-"dl.s1": "Use the Download APK button on an app's page. Files come from the SamTechBuilds/stb-apps repository on GitHub Releases.",
+"dl.s1": "Use the Download APK button on an app's page. Files come from the SamTechBuilds/stb-freetools-releases repository on GitHub Releases.",
 "dl.s2t": "Check the file",
 "dl.s2": "Compare the file's SHA-256 checksum with the one shown on the app page. If they don't match, delete the file and don't install it.",
 "dl.s3t": "Allow the install",
