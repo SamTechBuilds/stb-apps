@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+import { t, href, otherLangHref, type Lang } from "../lib/i18n";
+
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean }
+const { lang, title, description, noindex = false } = Astro.props;
+const site = Astro.site!;
+const path = Astro.url.pathname;
+const enPath = lang === "ta" ? otherLangHref("ta", path) : path;
+const taPath = lang === "ta" ? path : otherLangHref("en", path);
+const fullTitle = title ? `${title} | ${t(lang, "site.name")}` : `${t(lang, "site.name")} | ${t(lang, "site.tagline")}`;
+const desc = description ?? t(lang, "site.description");
+const nav = [["/apps/", "nav.apps"], ["/download-help/", "nav.download"], ["/about/", "nav.about"], ["/support/", "nav.support"]] as const;
+const isCurrent = (p: string) => path === href(lang, p) || path.startsWith(href(lang, p));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang === "ta" ? "ta" : "en"}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <link rel="canonical" href={new URL(path, site).href} />
+  <link rel="alternate" hreflang="en" href={new URL(enPath, site).href} />
+  <link rel="alternate" hreflang="ta" href={new URL(taPath, site).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(enPath, site).href} />
+  <meta name="theme-color" content="#080b14" />
+  <link rel="icon" type="image/png" href="/brand/logo-96.png" />
+  <link rel="apple-touch-icon" href="/brand/icon-512.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="STB Apps" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:url" content={new URL(path, site).href} />
+  <meta property="og:image" content={new URL("/brand/og-stb-apps.jpg", site).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="STB Apps — Useful Apps. Built for Everyday Life." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={desc} />
+  <meta name="twitter:image" content={new URL("/brand/og-stb-apps.jpg", site).href} />
+  <meta property="og:locale" content={lang === "ta" ? "ta_IN" : "en_IN"} />
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  {lang === "ta" && <link rel="preload" href="/fonts/noto-sans-tamil-tamil-400-normal.woff2" as="font" type="font/woff2" crossorigin />}
+  <slot name="head" />
+</head>
+<body class={`lang-${lang}`}>
+  <a class="skip" href="#main">{t(lang, "nav.skip")}</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href={href(lang, "/")} aria-label={`${t(lang, "site.name")} — ${t(lang, "nav.home")}`}>
+        <img src="/brand/logo-96.png" width="36" height="36" alt="" />
+        <span>STB <b>Apps</b></span>
+      </a>
+      <nav class="nav" aria-label={t(lang, "nav.menu")}>
+        <ul class="nav-wide">
+          {nav.map(([p, k]) => <li><a href={href(lang, p)} aria-current={isCurrent(p) ? "page" : undefined}>{t(lang, k)}</a></li>)}
+        </ul>
+        <details class="menu">
+          <summary aria-label={t(lang, "nav.menu")}><span class="bars" aria-hidden="true"></span><span class="menu-txt">{t(lang, "nav.menu")}</span></summary>
+          <ul>
+            {nav.map(([p, k]) => <li><a href={href(lang, p)} aria-current={isCurrent(p) ? "page" : undefined}>{t(lang, k)}</a></li>)}
+          </ul>
+        </details>
+      </nav>
+      <a class="lang" href={lang === "ta" ? enPath : taPath} hreflang={lang === "ta" ? "en" : "ta"} lang={lang === "ta" ? "en" : "ta"} aria-label={t(lang, "lang.switchLabel")}>{t(lang, "lang.switch")}</a>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <a class="brand" href={href(lang, "/")}><img src="/brand/logo-96.png" width="32" height="32" alt="" loading="lazy" /><span>STB <b>Apps</b></span></a>
+        <p>{t(lang, "site.tagline")}</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href={href(lang, "/apps/")}>{t(lang, "nav.apps")}</a></li>
+        <li><a href={href(lang, "/download-help/")}>{t(lang, "nav.download")}</a></li>
+        <li><a href={href(lang, "/about/")}>{t(lang, "nav.about")}</a></li>
+        <li><a href={href(lang, "/support/")}>{t(lang, "nav.support")}</a></li>
+        <li><a href={href(lang, "/privacy/")}>{t(lang, "nav.privacy")}</a></li>
+        <li><a href="https://www.samtechbuilds.com/" rel="noopener">{t(lang, "nav.main")}</a></li>
+      </ul>
+    </div>
+    <p class="wrap copy">© {year} {t(lang, "footer.rights")} · {t(lang, "footer.made")}</p>
+  </footer>
+  <script is:inline>
+    // Close the mobile menu after choosing a link or pressing Escape.
+    (function () { var m = document.querySelector(".menu"); if (!m) return;
+      m.addEventListener("click", function (e) { if (e.target.closest("a")) m.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+      document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+    })();
+  </script>
+</body>
+</html>
