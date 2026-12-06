@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const REPO = "SamTechBuilds/stb-apps";
+const REPO = "SamTechBuilds/stb-freetools-releases"; // public APK distribution repository
 const args = {};
 for (let i = 2; i < process.argv.length; i += 2) args[process.argv[i].replace(/^--/, "")] = process.argv[i + 1];
 const need = ["slug", "apk", "version", "version-code", "min-android", "notes-en", "notes-ta"];

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const REPO = "SamTechBuilds/stb-apps";
+const REPO = "SamTechBuilds/stb-freetools-releases"; // public APK distribution repository
 // "Completed" = built, but its release is not verified yet: shown without a download.
 const STATUSES = ["In Development", "Completed", "Available", "Update Available", "Temporarily Unavailable"];
 const LANGS = ["en", "ta"];
