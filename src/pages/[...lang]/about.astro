@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import { t, langPaths, langOf } from "../../lib/i18n";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+---
+<Base lang={lang} title={t(lang, "about.title")}>
+  <div class="wrap prose">
+    <header class="page-head"><p class="eyebrow">STB Apps</p><h1>{t(lang, "about.title")}</h1></header>
+    <p>{t(lang, "about.p1")}</p><p>{t(lang, "about.p2")}</p><p>{t(lang, "about.p3")}</p>
+    <p style="margin-top:1.5rem"><a class="btn btn-ghost" href="https://www.samtechbuilds.com/" rel="noopener">{t(lang, "about.visit")} <span aria-hidden="true">→</span></a></p>
+  </div>
+</Base>
