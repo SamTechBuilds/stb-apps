@@ -1,0 +1,84 @@
+# TEMPLATE — copy to .github/workflows/android-release.yml in a PRIVATE app repository
+# (for example SamTechBuilds/unitwise). It does not run in stb-apps, which has no Android source.
+#
+# Builds the Capacitor Android app, signs the release APK with the permanent keystore kept in
+# GitHub Actions secrets, verifies the signature with Android's apksigner, and uploads the APK and
+# its SHA-256 as a workflow artifact. It never publishes anything: you review the artifact, then
+# publish it to SamTechBuilds/stb-apps with scripts/add-release.mjs (see RELEASING.md).
+#
+# Secrets (repository Settings > Secrets and variables > Actions):
+#   ANDROID_KEYSTORE_BASE64   base64 of your .jks file
+#   ANDROID_KEYSTORE_PASSWORD keystore password
+#   ANDROID_KEY_ALIAS         key alias
+#   ANDROID_KEY_PASSWORD      key password
+#
+# Assumes: package.json with a "build" script (Vite), a Capacitor android/ folder committed, and
+# android/app/build.gradle reading versionCode/versionName normally. Adjust paths if different.
+# Status: not yet run against a real app project (sources were not available when it was written).
+name: Android release build
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag to build
+        default: main
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Build web assets and sync Capacitor
+        run: |
+          npm ci
+          npm run build
+          npx cap sync android
+      - name: Build unsigned release APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Restore keystore (never printed, deleted at the end)
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KS" || { echo "::error::ANDROID_KEYSTORE_BASE64 secret is not set"; exit 1; }
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+      - name: Align, sign and verify with Android build-tools
+        env:
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BT="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          IN=$(ls android/app/build/outputs/apk/release/*-unsigned.apk | head -1)
+          "$BT/zipalign" -P 16 -f 4 "$IN" aligned.apk
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS \
+            --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out app-release.apk aligned.apk
+          "$BT/apksigner" verify --verbose --print-certs app-release.apk | grep -v -i "password"
+          "$BT/aapt2" dump badging app-release.apk | grep -E "^package:|sdkVersion|targetSdkVersion" | tee badging.txt
+          sha256sum app-release.apk | tee app-release.apk.sha256
+          stat -c %s app-release.apk | tee app-release.apk.size
+      - name: Remove keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks" aligned.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-apk
+          path: |
+            app-release.apk
+            app-release.apk.sha256
+            app-release.apk.size
+            badging.txt
+          retention-days: 7
