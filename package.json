@@ -1,0 +1,26 @@
+{
+  "name": "stb-apps",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "STB Apps: Android app discovery and APK downloads from Sam Tech Builds",
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validate-catalog.mjs",
+    "build": "node scripts/validate-catalog.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "release:add": "node scripts/add-release.mjs",
+    "release:sync": "node scripts/sync-release.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}
