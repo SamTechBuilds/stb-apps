@@ -6,7 +6,8 @@ import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const REPO = "SamTechBuilds/stb-apps";
-const STATUSES = ["In Development", "Available", "Update Available", "Temporarily Unavailable"];
+// "Completed" = built, but its release is not verified yet: shown without a download.
+const STATUSES = ["In Development", "Completed", "Available", "Update Available", "Temporarily Unavailable"];
 const LANGS = ["en", "ta"];
 const errors = [];
 const err = (f, m) => errors.push(`${f}: ${m}`);
@@ -21,7 +22,8 @@ for (const file of readdirSync(appsDir).filter((f) => f.endsWith(".json"))) {
   if (!/^[a-z0-9-]+$/.test(a.slug) || `${a.slug}.json` !== file) err(f, "slug must match the file name (lowercase, a-z 0-9 -)");
   if (slugs.has(a.slug)) err(f, "duplicate slug"); slugs.add(a.slug);
   if (!a.name) err(f, "name is missing");
-  if (!/^com\.samtechbuilds\.[a-z0-9_]+$/.test(a.packageId || "")) err(f, "packageId must be com.samtechbuilds.<app>");
+  // packageId may be null until confirmed from the app itself; a released app must have it.
+  if (a.packageId !== null && !/^com\.samtechbuilds\.[a-z0-9_]+$/.test(a.packageId || "")) err(f, "packageId must be com.samtechbuilds.<app> or null");
   if (!STATUSES.includes(a.status)) err(f, `status must be one of: ${STATUSES.join(", ")}`);
   ["tagline", "summary", "features"].forEach((k) => bilingual(f, a, k));
   if (a.features && a.features.en?.length !== a.features.ta?.length) err(f, "features.en and features.ta must have the same number of items");
@@ -55,6 +57,8 @@ for (const file of readdirSync(appsDir).filter((f) => f.endsWith(".json"))) {
   const n = (rel.releases || []).length;
   if (a.status === "Available" && n < 1) err(f, "status Available requires at least one verified release");
   if (a.status === "Update Available" && n < 2) err(f, "status Update Available requires a newer release on top of an earlier one");
+  if ((a.status === "Available" || a.status === "Update Available") && !a.packageId) err(f, "a released app needs its confirmed packageId");
+  if (a.status === "Completed" && n) err(f, "has releases but status is Completed (use Available once the release is verified)");
   if (a.status === "In Development" && n) err(f, "has releases but status is In Development (use Available, or Temporarily Unavailable to pause downloads)");
 }
 
