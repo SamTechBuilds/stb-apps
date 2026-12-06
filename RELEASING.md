@@ -1,6 +1,6 @@
 # Releasing an app
 
-APKs are hosted on **GitHub Releases** of this repository (not in the Vercel deployment).
+APKs are hosted on **GitHub Releases** of the public repository [SamTechBuilds/stb-freetools-releases](https://github.com/SamTechBuilds/stb-freetools-releases) (not here, not in the Vercel deployment). Its docs/RELEASE-PROCESS.md is the full checklist.
 Signing happens on your PC or in a private app repository's GitHub Actions (see `docs/android/SIGNING.md`);
 the keystore and its passwords are never committed or uploaded here.
 
@@ -19,7 +19,7 @@ Announce the release on Telegram (https://t.me/SamTechBuilds) with a link to the
    Use `|` to separate several notes: `--notes-en "Faster search|Bug fixes"`.
 3. **Publish the same file** with the command the script prints, for example:
    ```
-   gh release create unitwise-v1.0.0 unitwise-1.0.0.apk --repo SamTechBuilds/stb-apps --title "unitwise 1.0.0"
+   gh release create unitwise-v1.0.0 unitwise-1.0.0.apk --repo SamTechBuilds/stb-freetools-releases --title "unitwise 1.0.0"
    ```
    The file name must be exactly `<slug>-<version>.apk`. GitHub's web UI (*Releases → Draft a new release*,
    tag `unitwise-v1.0.0`) works too.

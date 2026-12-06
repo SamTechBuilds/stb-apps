@@ -24,7 +24,7 @@ npm run build      # validates the catalogue, then builds to dist/
 `npm run build` runs `scripts/validate-catalog.mjs` first. The build fails if:
 - an app is `Available` without a release, `Update Available` without two releases, or `In Development` with releases;
 - a backup `mirrorUrl` is not a Google Drive link;
-- a release URL is not `github.com/SamTechBuilds/stb-apps/releases/download/<slug>-v<version>/…apk`;
+- a release URL is not `github.com/SamTechBuilds/stb-freetools-releases/releases/download/<slug>-v<version>/…apk`;
 - a release lacks SHA-256, size, versionCode, minimum Android, `signed: true` or notes in both languages;
 - an icon or screenshot file is missing.
 
