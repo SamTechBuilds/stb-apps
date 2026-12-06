@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { t } from "../lib/i18n";
+---
+<Base lang="en" title={t("en", "404.title")} noindex>
+  <div class="wrap prose">
+    <header class="page-head"><h1>{t("en", "404.title")}</h1><p class="lead">{t("en", "404.body")}</p><p lang="ta" class="pending" style="margin-top:.5rem">{t("ta", "404.body")}</p></header>
+    <div class="actions"><a class="btn btn-primary" href="/apps/">{t("en", "nav.apps")}</a><a class="btn btn-ghost" href="/ta/apps/" lang="ta">{t("ta", "nav.apps")}</a></div>
+  </div>
+</Base>
