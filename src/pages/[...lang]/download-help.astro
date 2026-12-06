@@ -1,0 +1,21 @@
+---
+import Base from "../../layouts/Base.astro";
+import { t, langPaths, langOf } from "../../lib/i18n";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+---
+<Base lang={lang} title={t(lang, "dl.title")} description={t(lang, "dl.lead")}>
+  <div class="wrap prose">
+    <header class="page-head"><p class="eyebrow">STB Apps</p><h1>{t(lang, "dl.title")}</h1><p class="lead">{t(lang, "dl.lead")}</p></header>
+    <ol class="steps">
+      {[1, 2, 3, 4].map((n) => <li class="card"><h2>{t(lang, `dl.s${n}t`)}</h2><p>{t(lang, `dl.s${n}`)}</p></li>)}
+    </ol>
+    <h2>{t(lang, "dl.verifyTitle")}</h2>
+    <p>{t(lang, "dl.verifyWin")}</p>
+    <pre><code>Get-FileHash .\app-name.apk -Algorithm SHA256</code></pre>
+    <p>{t(lang, "dl.verifyMac")}</p>
+    <pre><code>shasum -a 256 app-name.apk</code></pre>
+    <p>{t(lang, "dl.verifyAndroid")}</p>
+    <p>{t(lang, "dl.playNote")}</p>
+  </div>
+</Base>
