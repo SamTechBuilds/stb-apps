@@ -32,7 +32,7 @@ export const statuses = [...new Set(apps.map((a) => a.status))];
 export const statusCode: Record<Status, string> = { "In Development": "dev", "Completed": "done", "Available": "live", "Update Available": "update", "Temporarily Unavailable": "off" };
 /** A download is offered only for these statuses, and only with a validated release. */
 export const downloadable = (s: Status) => s === "Available" || s === "Update Available";
-export const REPO = "SamTechBuilds/stb-apps";
+export const REPO = "SamTechBuilds/stb-freetools-releases"; // public APK distribution repository
 export const releaseNotesUrl = (slug: string, version: string) => `https://github.com/${REPO}/releases/tag/${slug}-v${version}`;
 export const TELEGRAM = "https://t.me/SamTechBuilds";
 export const fmtSize = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : b >= 1024 ? `${Math.round(b / 1024)} KB` : `${b} bytes`);
