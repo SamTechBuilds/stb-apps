@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
