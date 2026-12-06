@@ -1,0 +1,27 @@
+---
+import { t, href, type Lang } from "../lib/i18n";
+import { latest, type App } from "../lib/catalog";
+import StatusBadge from "./StatusBadge.astro";
+import AppIcon from "./AppIcon.astro";
+interface Props { app: App; lang: Lang; heading?: "h2" | "h3" }
+const { app, lang, heading = "h3" } = Astro.props;
+const H = heading;
+const rel = latest(app.slug);
+const search = [app.name, app.tagline.en, app.tagline.ta, app.summary.en, app.summary.ta, ...app.features.en, ...app.features.ta].join(" ").toLowerCase();
+---
+<li class="card app-card" data-search={search} data-category={app.category} data-status={app.status}>
+  <div class="ac-top">
+    <AppIcon app={app} />
+    <div class="ac-id">
+      <H class="ac-name"><a href={href(lang, `/apps/${app.slug}/`)}>{app.name}</a></H>
+      <p class="cat">{t(lang, `cat.${app.category}`)}</p>
+    </div>
+    <StatusBadge status={app.status} lang={lang} />
+  </div>
+  <p class="ac-tag">{app.tagline[lang]}</p>
+  <p class="ac-sum">{app.summary[lang]}</p>
+  <p class="ac-foot">
+    <span class="ac-more">{t(lang, "card.details")} <span aria-hidden="true">→</span></span>
+    {rel && <span class="ac-ver">v{rel.version}</span>}
+  </p>
+</li>

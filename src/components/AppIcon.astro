@@ -1,0 +1,9 @@
+---
+// Real icon from the app project when available; otherwise a lettermark (never a fake icon).
+import type { App } from "../lib/catalog";
+interface Props { app: App; size?: number }
+const { app, size = 56 } = Astro.props;
+---
+{app.icon
+  ? <img class="app-icon" src={app.icon} width={size} height={size} alt="" loading="lazy" />
+  : <span class="app-icon mono" style={`--s:${size}px`} aria-hidden="true">{app.name.charAt(0)}</span>}

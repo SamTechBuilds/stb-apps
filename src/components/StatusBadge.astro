@@ -1,0 +1,7 @@
+---
+import { t, type Lang } from "../lib/i18n";
+import { statusCode, type Status } from "../lib/catalog";
+interface Props { status: Status; lang: Lang }
+const { status, lang } = Astro.props;
+---
+<span class={`badge b-${statusCode[status]}`}><i aria-hidden="true"></i>{t(lang, `status.${status}`)}</span>
