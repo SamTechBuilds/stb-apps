@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import { t, langPaths, langOf } from "../../lib/i18n";
+export const getStaticPaths = langPaths;
+const lang = langOf(Astro.params.lang);
+---
+<Base lang={lang} title={t(lang, "privacy.title")}>
+  <div class="wrap prose">
+    <header class="page-head"><p class="eyebrow">STB Apps</p><h1>{t(lang, "privacy.title")}</h1><p class="pending">{t(lang, "privacy.updated")}</p></header>
+    <h2>{t(lang, "privacy.siteT")}</h2><p>{t(lang, "privacy.site1")}</p><p>{t(lang, "privacy.site2")}</p><p>{t(lang, "privacy.site3")}</p>
+    <h2>{t(lang, "privacy.appsT")}</h2><p>{t(lang, "privacy.apps1")}</p>
+    <h2>{t(lang, "privacy.contactT")}</h2><p>{t(lang, "privacy.contact")}</p>
+  </div>
+</Base>
