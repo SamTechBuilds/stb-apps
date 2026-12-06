@@ -1,0 +1,28 @@
+{
+  "slug": "billbuddy",
+  "name": "BillBuddy",
+  "packageId": null,
+  "status": "Completed",
+  "category": "bills",
+  "order": 3,
+  "tagline": {
+    "en": "Bill reminders and payment tracking.",
+    "ta": "பில் நினைவூட்டல்கள் மற்றும் கட்டணக் கண்காணிப்பு."
+  },
+  "summary": {
+    "en": "Bill reminders and payment tracking for electricity, water, gas, internet, mobile and other bills.",
+    "ta": "மின்சாரம், தண்ணீர், எரிவாயு, இணையம், மொபைல் மற்றும் பிற பில்களுக்கான நினைவூட்டல்கள் மற்றும் கட்டணக் கண்காணிப்பு."
+  },
+  "features": {
+    "en": ["Due-date reminders", "Paid, pending and overdue tracking", "Recurring bills", "Spending summaries", "Electricity, water, gas, internet, mobile and other bills"],
+    "ta": ["கடைசி தேதி நினைவூட்டல்கள்", "செலுத்தியது, நிலுவையில் உள்ளது, தாமதமானது எனக் கண்காணிப்பு", "தொடர் பில்கள்", "செலவுச் சுருக்கங்கள்", "மின்சாரம், தண்ணீர், எரிவாயு, இணையம், மொபைல் மற்றும் பிற பில்கள்"]
+  },
+  "languages": ["en", "ta"],
+  "free": true,
+  "ads": false,
+  "offline": true,
+  "icon": null,
+  "screenshots": [],
+  "permissions": null,
+  "_source": "Owner-confirmed details, 6 Dec 2026: development completed; release not yet verified. packageId to be confirmed from the app."
+}

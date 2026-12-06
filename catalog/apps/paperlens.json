@@ -1,0 +1,28 @@
+{
+  "slug": "paperlens",
+  "name": "PaperLens",
+  "packageId": null,
+  "status": "In Development",
+  "category": "documents",
+  "order": 4,
+  "tagline": {
+    "en": "Offline PDF scanner and document toolkit.",
+    "ta": "ஆஃப்லைன் PDF ஸ்கேனர் மற்றும் ஆவணக் கருவித்தொகுப்பு."
+  },
+  "summary": {
+    "en": "Offline PDF scanner and document toolkit for scanning, organising, managing and annotating documents.",
+    "ta": "ஆவணங்களை ஸ்கேன் செய்ய, ஒழுங்கமைக்க, நிர்வகிக்க மற்றும் குறிப்புகள் சேர்க்க உதவும் ஆஃப்லைன் PDF ஸ்கேனர் மற்றும் ஆவணக் கருவித்தொகுப்பு."
+  },
+  "features": {
+    "en": ["Scan documents to PDF", "Organise and manage documents", "Annotate documents", "Works offline", "English and Tamil"],
+    "ta": ["ஆவணங்களை PDF ஆக ஸ்கேன் செய்யுங்கள்", "ஆவணங்களை ஒழுங்கமைத்து நிர்வகியுங்கள்", "ஆவணங்களில் குறிப்புகள் சேர்க்கலாம்", "இணையம் இல்லாமலும் செயல்படும்", "ஆங்கிலம் மற்றும் தமிழ்"]
+  },
+  "languages": ["en", "ta"],
+  "free": true,
+  "ads": false,
+  "offline": true,
+  "icon": null,
+  "screenshots": [],
+  "permissions": null,
+  "_source": "Owner-confirmed details, 6 Dec 2026. packageId to be confirmed from the app."
+}
