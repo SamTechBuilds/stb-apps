@@ -1,0 +1,28 @@
+{
+  "slug": "stashmap",
+  "name": "StashMap",
+  "packageId": "com.samtechbuilds.stashmap",
+  "status": "In Development",
+  "category": "organise",
+  "order": 2,
+  "tagline": {
+    "en": "Find anything. Remember everywhere.",
+    "ta": "எதையும் கண்டுபிடியுங்கள். எங்கும் நினைவில் கொள்ளுங்கள்."
+  },
+  "summary": {
+    "en": "An offline-first tracker for where you keep your belongings, so you can find them later.",
+    "ta": "உங்கள் பொருட்களை எங்கே வைத்தீர்கள் என்பதைப் பதிவு செய்யும் ஆஃப்லைன்-முதல் செயலி. பின்னர் எளிதாகக் கண்டுபிடிக்கலாம்."
+  },
+  "features": {
+    "en": ["Record where your belongings are kept", "Find items later", "Offline-first", "Web companion (planned)", "English and Tamil"],
+    "ta": ["உங்கள் பொருட்கள் எங்கே உள்ளன என்பதைப் பதிவு செய்யுங்கள்", "பின்னர் பொருட்களைக் கண்டுபிடியுங்கள்", "ஆஃப்லைன்-முதல் வடிவமைப்பு", "வலை துணைப் பதிப்பு (திட்டமிடப்பட்டுள்ளது)", "ஆங்கிலம் மற்றும் தமிழ்"]
+  },
+  "languages": ["en", "ta"],
+  "free": true,
+  "ads": false,
+  "offline": true,
+  "icon": null,
+  "screenshots": [],
+  "permissions": null,
+  "_source": "Owner's product brief, Dec 2026. Not yet checked against the app project; confirm before the first release."
+}

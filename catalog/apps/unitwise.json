@@ -1,0 +1,28 @@
+{
+  "slug": "unitwise",
+  "name": "UnitWise",
+  "packageId": "com.samtechbuilds.unitwise",
+  "status": "In Development",
+  "category": "shopping",
+  "order": 1,
+  "tagline": {
+    "en": "Unit-price comparison for everyday shopping.",
+    "ta": "அன்றாட ஷாப்பிங்கிற்கான யூனிட் விலை ஒப்பீடு."
+  },
+  "summary": {
+    "en": "Compare unit prices while you shop, keep shopping lists and stay within your budget.",
+    "ta": "ஷாப்பிங் செய்யும்போது யூனிட் விலைகளை ஒப்பிடுங்கள், ஷாப்பிங் பட்டியல்களை வைத்திருங்கள், உங்கள் பட்ஜெட்டுக்குள் இருங்கள்."
+  },
+  "features": {
+    "en": ["Unit-price comparison", "Shopping lists", "Budget tracking", "Works offline", "English and Tamil"],
+    "ta": ["யூனிட் விலை ஒப்பீடு", "ஷாப்பிங் பட்டியல்கள்", "பட்ஜெட் கண்காணிப்பு", "இணையம் இல்லாமலும் செயல்படும்", "ஆங்கிலம் மற்றும் தமிழ்"]
+  },
+  "languages": ["en", "ta"],
+  "free": true,
+  "ads": false,
+  "offline": true,
+  "icon": null,
+  "screenshots": [],
+  "permissions": null,
+  "_source": "Owner's product brief, Dec 2026. Not yet checked against the app project; confirm before the first release."
+}
