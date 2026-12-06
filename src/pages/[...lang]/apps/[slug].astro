@@ -1,0 +1,80 @@
+---
+import Base from "../../../layouts/Base.astro";
+import StatusBadge from "../../../components/StatusBadge.astro";
+import AppIcon from "../../../components/AppIcon.astro";
+import { t, href, langOf, type Lang } from "../../../lib/i18n";
+import { apps, releasesOf, fmtSize, fmtDate, downloadable, releaseNotesUrl, TELEGRAM } from "../../../lib/catalog";
+export function getStaticPaths() {
+  return apps.flatMap((app) => [undefined, "ta"].map((lang) => ({ params: { lang, slug: app.slug }, props: { app } })));
+}
+const { app } = Astro.props;
+const lang: Lang = langOf(Astro.params.lang);
+const rels = releasesOf(app.slug);
+const rel = downloadable(app.status) ? rels[0] : undefined;
+const L = (code: string) => t(lang, `app.languages.${code}`);
+const ld = {
+  "@context": "https://schema.org", "@type": "SoftwareApplication", name: app.name, operatingSystem: "Android",
+  applicationCategory: "UtilitiesApplication", description: app.summary[lang], inLanguage: app.languages,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  publisher: { "@type": "Organization", name: "Sam Tech Builds", url: "https://www.samtechbuilds.com/" },
+  ...(rel ? { softwareVersion: rel.version, downloadUrl: rel.apkUrl, fileSize: fmtSize(rel.sizeBytes) } : {}),
+};
+---
+<Base lang={lang} title={`${app.name}: ${app.tagline[lang]}`} description={app.summary[lang]}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <div class="wrap">
+    <a class="crumb" href={href(lang, "/apps/")}><span aria-hidden="true">←</span> {t(lang, "app.back")}</a>
+    <header class="app-hero">
+      <AppIcon app={app} size={88} />
+      <div>
+        <StatusBadge status={app.status} lang={lang} />
+        <h1 style="margin-top:.5rem">{app.name}</h1>
+        <p class="tagline">{app.tagline[lang]}</p>
+      </div>
+    </header>
+    <div class="detail">
+      <div>
+        <section class="card panel"><p class="lead" style="color:var(--text)">{app.summary[lang]}</p></section>
+        <section class="card panel" aria-labelledby="f-h"><h2 id="f-h">{t(lang, "app.features")}</h2><ul class="ticks">{app.features[lang].map((f) => <li>{f}</li>)}</ul></section>
+        <section class="card panel" aria-labelledby="s-h"><h2 id="s-h">{t(lang, "app.screenshots")}</h2>
+          {app.screenshots.length
+            ? <div class="shots" tabindex="0" role="region" aria-labelledby="s-h">{app.screenshots.map((s) => <img src={s.src} alt={s.alt[lang]} width="240" height="480" loading="lazy" />)}</div>
+            : <p class="pending">{t(lang, "app.screenshotsPending")}</p>}
+        </section>
+        <section class="card panel" aria-labelledby="p-h"><h2 id="p-h">{t(lang, "app.permissions")}</h2>
+          {app.permissions ? <ul class="ticks">{app.permissions[lang].map((p) => <li>{p}</li>)}</ul> : <p class="pending">{t(lang, "app.permissionsPending")}</p>}
+        </section>
+        {rel && <section class="card panel" aria-labelledby="c-h"><h2 id="c-h">{t(lang, "app.changelog")} · v{rel.version}</h2><ul class="ticks">{rel.notes[lang].map((n) => <li>{n}</li>)}</ul>
+          {rel && rels.length > 1 && <details style="margin-top:1rem"><summary>{t(lang, "app.older")}</summary><ul class="ticks" style="margin-top:.75rem">{rels.slice(1).map((r) => <li><a href={r.apkUrl}>v{r.version}</a> · {fmtDate(r.date, lang)} · <span class="mono-txt">{r.sha256.slice(0, 12)}…</span></li>)}</ul></details>}
+        </section>}
+      </div>
+      <aside class="card panel dl-panel" aria-labelledby="d-h">
+        <h2 id="d-h">{t(lang, "app.download")}</h2>
+        {rel ? <>
+            <a class="btn btn-primary" href={rel.apkUrl} rel="noopener">{t(lang, "app.downloadApk")} <span class="sr-only">{app.name} v{rel.version}</span></a>
+            <dl class="facts">
+              <dt>{t(lang, "app.version")}</dt><dd>{rel.version}</dd>
+              <dt>{t(lang, "app.released")}</dt><dd>{fmtDate(rel.date, lang)}</dd>
+              <dt>{t(lang, "app.size")}</dt><dd>{fmtSize(rel.sizeBytes)}</dd>
+              <dt>{t(lang, "app.minAndroid")}</dt><dd>{rel.minAndroid}+</dd>
+            </dl>
+            <p class="pending" style="margin:1rem 0 .4rem">{t(lang, "app.sha256")}</p><code class="sha mono-txt">{rel.sha256}</code>
+            <p class="dl-links"><a href={releaseNotesUrl(app.slug, rel.version)} rel="noopener">{t(lang, "app.releaseNotes")}</a>
+              {rel.mirrorUrl && <><a href={rel.mirrorUrl} rel="noopener">{t(lang, "app.mirror")}</a><span class="pending">{t(lang, "app.mirrorNote")}</span></>}</p>
+          </>
+          : app.status === "Temporarily Unavailable"
+          ? <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9v6M15 9v6"/></svg><div><strong>{t(lang, "app.unavailable")}</strong><p>{t(lang, "app.unavailableBody")}</p></div></div>
+          : <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><strong>{t(lang, "app.notReleased")}</strong><p>{t(lang, "app.notReleasedBody")}</p></div></div>}
+        <h2 style="margin-top:1.5rem">{t(lang, "app.details")}</h2>
+        <dl class="facts">
+          <dt>{t(lang, "app.price")}</dt><dd>{t(lang, "app.free")}</dd>
+          <dt>{t(lang, "app.ads")}</dt><dd>{t(lang, "app.noads")}</dd>
+          <dt>{t(lang, "app.languages")}</dt><dd>{app.languages.map(L).join(", ")}</dd>
+          <dt>{t(lang, "app.package")}</dt><dd class="mono-txt">{app.packageId}</dd>
+        </dl>
+        <p style="margin-top:1.25rem"><a href={href(lang, "/download-help/")}>{t(lang, "app.installHelp")}</a></p>
+        <div class="tg"><strong>{t(lang, "tg.title")}</strong><p>{t(lang, "tg.body")}</p><a class="btn btn-ghost" href={TELEGRAM} target="_blank" rel="noopener noreferrer">{t(lang, "tg.cta")}</a></div>
+      </aside>
+    </div>
+  </div>
+</Base>
