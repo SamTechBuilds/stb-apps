@@ -9,7 +9,8 @@ const dict: Record<Lang, Record<string, string>> = { en, ta };
 export function t(lang: Lang, key: string, vars: Record<string, string | number> = {}): string {
   const s = dict[lang][key];
   if (s === undefined) throw new Error(`Missing ${lang} translation: ${key}`);
-  return s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? ""));
+  // Placeholders without a value are kept (e.g. "{n} apps" filled in later by the page script).
+  return s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
 /** English lives at the root, Tamil under /ta/. `p` is a root-relative path like "/apps/". */

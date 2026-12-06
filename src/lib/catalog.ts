@@ -1,10 +1,10 @@
 import type { Lang } from "./i18n";
 
-export type Status = "In Development" | "Available" | "Update Available" | "Temporarily Unavailable";
+export type Status = "In Development" | "Completed" | "Available" | "Update Available" | "Temporarily Unavailable";
 type Bi<T> = Record<Lang, T>;
 export interface Screenshot { src: string; alt: Bi<string>; }
 export interface App {
-  slug: string; name: string; packageId: string; status: Status; category: string; order: number;
+  slug: string; name: string; packageId: string | null; status: Status; category: string; order: number;
   tagline: Bi<string>; summary: Bi<string>; features: Bi<string[]>;
   languages: Lang[]; free: boolean; ads: boolean; offline: boolean;
   icon: string | null; screenshots: Screenshot[]; permissions: Bi<string[]> | null;
@@ -29,7 +29,7 @@ export const latest = (slug: string): Release | undefined => releasesOf(slug)[0]
 export const categories = [...new Set(apps.map((a) => a.category))];
 export const statuses = [...new Set(apps.map((a) => a.status))];
 
-export const statusCode: Record<Status, string> = { "In Development": "dev", "Available": "live", "Update Available": "update", "Temporarily Unavailable": "off" };
+export const statusCode: Record<Status, string> = { "In Development": "dev", "Completed": "done", "Available": "live", "Update Available": "update", "Temporarily Unavailable": "off" };
 /** A download is offered only for these statuses, and only with a validated release. */
 export const downloadable = (s: Status) => s === "Available" || s === "Update Available";
 export const REPO = "SamTechBuilds/stb-apps";
