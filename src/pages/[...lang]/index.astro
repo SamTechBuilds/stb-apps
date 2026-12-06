@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import AppCard from "../../components/AppCard.astro";
 import AppIcon from "../../components/AppIcon.astro";
-import StatusBadge from "../../components/StatusBadge.astro";
 import { t, href, langPaths, langOf } from "../../lib/i18n";
 import { apps, TELEGRAM } from "../../lib/catalog";
 export const getStaticPaths = langPaths;
@@ -25,7 +24,7 @@ const [first, ...rest] = t(lang, "site.tagline").split(". ");
   </div>
     <!-- Catalogue preview: real entries from catalog/apps, not screenshots -->
     <ul class="hero-stack card" aria-hidden="true">
-      {apps.map((a) => <li><AppIcon app={a} size={48} /><div><b>{a.name}</b><span>{a.tagline[lang]}</span></div><StatusBadge status={a.status} lang={lang} /></li>)}
+      {apps.map((a) => <li><AppIcon app={a} size={48} /><div><b>{a.name}</b><span>{a.tagline[lang]}</span></div></li>)}
       <li class="hs-more"><span>{t(lang, "promise.free")} · {t(lang, "promise.noads")} · {t(lang, "promise.offline")}</span></li>
     </ul>
   </div></section>
