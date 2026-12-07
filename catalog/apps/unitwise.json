@@ -2,7 +2,7 @@
   "slug": "unitwise",
   "name": "UnitWise",
   "packageId": "com.samtechbuilds.unitwise",
-  "status": "In Development",
+  "status": "Completed",
   "category": "shopping",
   "order": 1,
   "tagline": {
@@ -24,5 +24,5 @@
   "icon": null,
   "screenshots": [],
   "permissions": null,
-  "_source": "Owner's product brief, Dec 2026. Not yet checked against the app project; confirm before the first release."
+  "_source": "Owner-confirmed 7 Dec 2026: development completed; release verification pending."
 }
